@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\NexusTaskEngine.API.props" />
+</Project>

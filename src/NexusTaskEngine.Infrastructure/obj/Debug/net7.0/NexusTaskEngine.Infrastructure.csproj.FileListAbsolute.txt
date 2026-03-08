@@ -1,0 +1,17 @@
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\bin\Debug\net7.0\NexusTaskEngine.Infrastructure.deps.json
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\bin\Debug\net7.0\NexusTaskEngine.Infrastructure.runtimeconfig.json
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\bin\Debug\net7.0\NexusTaskEngine.Infrastructure.dll
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\bin\Debug\net7.0\NexusTaskEngine.Infrastructure.pdb
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\bin\Debug\net7.0\NexusTaskEngine.Domain.dll
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\bin\Debug\net7.0\NexusTaskEngine.Domain.pdb
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\NexusTaskEngine.Infrastructure.csproj.AssemblyReference.cache
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\NexusTaskEngine.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\NexusTaskEngine.Infrastructure.AssemblyInfoInputs.cache
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\NexusTaskEngine.Infrastructure.AssemblyInfo.cs
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\NexusTaskEngine.Infrastructure.csproj.CoreCompileInputs.cache
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\NexusTaskEngine.Infrastructure.csproj.CopyComplete
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\NexusTaskEngine.Infrastructure.dll
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\refint\NexusTaskEngine.Infrastructure.dll
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\NexusTaskEngine.Infrastructure.pdb
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\NexusTaskEngine.Infrastructure.genruntimeconfig.cache
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Infrastructure\obj\Debug\net7.0\ref\NexusTaskEngine.Infrastructure.dll

@@ -1,0 +1,11 @@
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\bin\Debug\net7.0\NexusTaskEngine.Domain.deps.json
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\bin\Debug\net7.0\NexusTaskEngine.Domain.dll
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\bin\Debug\net7.0\NexusTaskEngine.Domain.pdb
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\obj\Debug\net7.0\NexusTaskEngine.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\obj\Debug\net7.0\NexusTaskEngine.Domain.AssemblyInfoInputs.cache
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\obj\Debug\net7.0\NexusTaskEngine.Domain.AssemblyInfo.cs
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\obj\Debug\net7.0\NexusTaskEngine.Domain.csproj.CoreCompileInputs.cache
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\obj\Debug\net7.0\NexusTaskEngine.Domain.dll
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\obj\Debug\net7.0\refint\NexusTaskEngine.Domain.dll
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\obj\Debug\net7.0\NexusTaskEngine.Domain.pdb
+C:\dev\Nexus-Task-Engine\src\NexusTaskEngine.Domain\obj\Debug\net7.0\ref\NexusTaskEngine.Domain.dll

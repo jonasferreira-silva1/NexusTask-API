@@ -1,0 +1,302 @@
+================================================================================
+   GUIA COMPLETO DO PROJETO NEXUS TASK ENGINE - EXPLICAÇÃO PARA INICIANTES
+================================================================================
+
+Se você já fez uma API em Java e está vindo para C# pela primeira vez, este 
+documento vai te ajudar! Vamos explicar TUDO de forma bem simples, como se 
+estivéssemos contando uma história.
+
+================================================================================
+PARTE 1: O QUE É ESTE PROJETO?
+================================================================================
+
+Imagine uma loja de semijoias (brincos, colares, pulseiras). Esta API é como 
+uma "recepcionista digital" que:
+- Anota quais produtos a loja tem (cadastro de produtos)
+- Guarda a lista de clientes
+- Registra os pedidos que os clientes fazem
+- Cuida das categorias (ex: "Brincos", "Colares")
+
+Tudo isso fica salvo em um banco de dados chamado PostgreSQL. A API é o meio 
+de comunicação entre quem usa o sistema e o banco de dados.
+
+================================================================================
+PARTE 2: JAVA vs C# - ALGUMAS DIFERENÇAS IMPORTANTES
+================================================================================
+
+Se você veio do Java, vai notar algumas diferenças:
+
+JAVA                              |  C#
+----------------------------------|----------------------------------
+.java                             |  .cs (C Sharp)
+Maven ou Gradle                   |  .csproj (projeto) + NuGet (pacotes)
+Spring Boot                       |  ASP.NET Core
+JPA / Hibernate                   |  Entity Framework Core
+Bean / @Service                   |  Scoped / AddScoped
+@RestController                   |  [ApiController] em classes
+@RequestMapping                   |  [Route("api/...")]
+
+O "using" no C# é parecido com "import" no Java.
+O "namespace" no C# é parecido com "package" no Java.
+
+================================================================================
+PARTE 3: ESTRUTURA DE PASTAS - O MAPA DO PROJETO
+================================================================================
+
+Nexus-Task-Engine/
+│
+├── NexusTaskEngine.sln          <- O "índice" que junta todos os projetos
+├── docker-compose.yml           <- Sobe o banco PostgreSQL no Docker
+├── README.md                    <- Manual do projeto
+│
+└── src/                         <- Dentro de "src" ficam os 4 projetos
+    │
+    ├── NexusTaskEngine.API/     <- PROJETO 1: A "porta de entrada"
+    ├── NexusTaskEngine.Domain/  <- PROJETO 2: O "coração" (regras do negócio)
+    ├── NexusTaskEngine.Application/ <- PROJETO 3: O "cérebro" (lógica)
+    └── NexusTaskEngine.Infrastructure/ <- PROJETO 4: O "almoxarifado" (banco)
+
+PENSE ASSIM:
+- API = A recepcionista que atende os clientes (recebe pedidos HTTP)
+- Domain = As regras do jogo (o que é uma categoria? o que é um produto?)
+- Application = O trabalho pesado (validar, calcular, orquestrar)
+- Infrastructure = O depósito (banco de dados, arquivos, serviços externos)
+
+================================================================================
+PARTE 4: CADA PASTA EXPLICADA EM DETALHES
+================================================================================
+
+--------------------------------------------------------------------------------
+4.1 - PASTA src/NexusTaskEngine.Domain/
+--------------------------------------------------------------------------------
+
+O QUE FAZ: Guarda as "fichas" básicas do sistema. São as entidades puras - 
+ou seja, a definição do que é cada coisa, SEM se preocupar com banco ou API.
+
+EM JAVA seria: Suas entidades JPA (@Entity), mas só as classes, sem anotações 
+de banco. O "Domain" aqui não conhece banco de dados.
+
+PASTA Entities/ - Aqui ficam as 5 entidades principais:
+
+  Categoria.cs
+  ------------
+  É como uma "etiqueta" para organizar produtos. Ex: "Brincos", "Colares".
+  Tem: Id, Nome, Descricao, Ativo, DataCriacao.
+  
+  Produto.cs
+  ----------
+  É cada semijoia que a loja vende. Ex: "Brincos dourados modelo X".
+  Tem: Id, Nome, Descricao, Sku (código), Preco, Estoque, CategoriaId.
+  
+  Cliente.cs
+  ----------
+  É a pessoa que compra. Guarda nome, email, telefone, endereço.
+  
+  Pedido.cs
+  ---------
+  É uma compra feita por um cliente. Tem número do pedido, status 
+  (Pendente, Confirmado, Enviado, Entregue, Cancelado), valor total.
+  
+  ItemPedido.cs
+  -------------
+  É cada linha do pedido. Ex: "2 unidades do produto X a R$ 50". 
+  Um pedido pode ter vários itens.
+
+--------------------------------------------------------------------------------
+4.2 - PASTA src/NexusTaskEngine.Application/
+--------------------------------------------------------------------------------
+
+O QUE FAZ: Contém a lógica de negócio, os DTOs (objetos para enviar/receber 
+dados) e os validadores. É aqui que as regras são aplicadas.
+
+EM JAVA seria: Sua camada Service + DTOs + validadores (Bean Validation).
+
+SUBPASTAS:
+
+  DTOs/ - Data Transfer Objects
+  ------------------------------
+  São "envelopes" para enviar dados. Por que não usar as entidades direto?
+  Porque as entidades têm dados internos que não queremos expor na API.
+  
+  CategoriaDto.cs   -> CategoriaDto (leitura), CategoriaCreateDto (criar), 
+                       CategoriaUpdateDto (atualizar)
+  ProdutoDto.cs     -> ProdutoDto, ProdutoCreateDto, ProdutoUpdateDto
+  ClienteDto.cs     -> ClienteDto, ClienteCreateDto, ClienteUpdateDto
+  PedidoDto.cs      -> PedidoDto, PedidoCreateDto, ItemPedidoCreateDto
+
+  Validators/ - Regras de validação com FluentValidation
+  ------------------------------------------------------
+  Garante que dados "sujos" não entrem no banco. Ex: "Nome não pode estar 
+  vazio", "Email deve ser válido", "Preço deve ser maior que zero".
+  
+  CategoriaValidator.cs  -> Valida criação e atualização de categoria
+  ProdutoValidator.cs    -> Valida criação e atualização de produto
+  ClienteValidator.cs    -> Valida criação e atualização de cliente
+  PedidoValidator.cs     -> Valida criação de pedido
+
+  Services/ - A lógica de negócio
+  -------------------------------
+  Cada Service faz o "trabalho sujo": conversar com o banco, converter 
+  entidade em DTO, aplicar regras.
+  
+  CategoriaService.cs -> ObterTodasAsync, ObterPorIdAsync, CriarAsync, 
+                         AtualizarAsync, RemoverAsync
+  ProdutoService.cs   -> Mesmas operações para produtos
+  ClienteService.cs   -> Mesmas operações para clientes
+  PedidoService.cs    -> Criar pedido (calcula total, baixa estoque), 
+                         ObterTodos, AtualizarStatus
+
+  DependencyInjection.cs
+  ----------------------
+  Arquivo que "cadastra" os serviços e validadores no container. 
+  Em Java/Spring isso é automático com @Service. Aqui fazemos manualmente 
+  com AddScoped, AddValidatorsFromAssemblyContaining.
+
+--------------------------------------------------------------------------------
+4.3 - PASTA src/NexusTaskEngine.Infrastructure/
+--------------------------------------------------------------------------------
+
+O QUE FAZ: Tudo que fala com o "mundo externo" - banco de dados, arquivos, 
+APIs de terceiros. Aqui está o Entity Framework e o PostgreSQL.
+
+EM JAVA seria: Sua camada Repository + configuração do JPA/Hibernate.
+
+  Data/LojaDbContext.cs
+  ---------------------
+  É o "intermediário" entre o código C# e o banco PostgreSQL. 
+  - Define as tabelas (DbSet<Categoria>, DbSet<Produto>, etc.)
+  - Configura relacionamentos (uma categoria tem muitos produtos)
+  - Define tamanhos de campos, índices únicos (ex: SKU único, Email único)
+
+  Migrations/
+  -----------
+  São "receitas" que o Entity Framework cria para mudar o banco. 
+  Ex: "Crie a tabela Categorias com colunas Id, Nome, Descricao..."
+  Quando você roda "dotnet ef database update", essas migrações são 
+  aplicadas no PostgreSQL.
+
+  DependencyInjection.cs
+  ----------------------
+  Configura o DbContext e a connection string do PostgreSQL. 
+  Adiciona ao container: "Quando alguém pedir LojaDbContext, use PostgreSQL 
+  com essa connection string".
+
+--------------------------------------------------------------------------------
+4.4 - PASTA src/NexusTaskEngine.API/
+--------------------------------------------------------------------------------
+
+O QUE FAZ: É a "porta da frente". Recebe requisições HTTP (GET, POST, PUT, 
+DELETE) e devolve respostas. É o projeto que você executa com "dotnet run".
+
+EM JAVA seria: Seu projeto Spring Boot com os @RestController.
+
+  Controllers/
+  ------------
+  Cada controller responde por uma "área" da API:
+  
+  CategoriasController.cs -> /api/categorias (GET, POST, PUT, DELETE)
+  ProdutosController.cs   -> /api/produtos
+  ClientesController.cs   -> /api/clientes
+  PedidosController.cs    -> /api/pedidos (+ PATCH para atualizar status)
+
+  O controller NÃO faz lógica. Ele só:
+  1. Recebe a requisição
+  2. Chama o Service correspondente
+  3. Devolve a resposta (200 OK, 404 NotFound, etc.)
+
+  Program.cs
+  ----------
+  É o "main" da aplicação. Como o Java tem a classe com public static void 
+  main, o C# tem o Program.cs. Aqui:
+  - Configura os serviços (Infrastructure, Application, FluentValidation)
+  - Configura o Swagger (documentação automática)
+  - Define o pipeline HTTP (UseSwagger, UseAuthorization, MapControllers)
+
+  appsettings.json
+  ----------------
+  Configurações da aplicação. Principalmente a "connection string" do 
+  PostgreSQL: host, porta, nome do banco, usuário, senha.
+
+  appsettings.Development.json
+  ----------------------------
+  Configurações extras quando rodando em modo desenvolvimento.
+
+  Properties/launchSettings.json
+  ------------------------------
+  Define em qual porta a API roda (ex: 5072) e se abre o navegador 
+  automaticamente no Swagger.
+
+  NexusTaskEngine.API.csproj
+  --------------------------
+  Arquivo de projeto. Lista as dependências (pacotes NuGet) e as referências 
+  aos outros projetos (Application, Infrastructure). Em Java seria o pom.xml 
+  ou build.gradle.
+
+================================================================================
+PARTE 5: O FLUXO DE UMA REQUISIÇÃO - EXEMPLO PRÁTICO
+================================================================================
+
+Quando alguém faz:  POST /api/produtos  com o body { "nome": "Brincos", ... }
+
+1. A requisição chega no ProdutosController.Criar()
+
+2. O FluentValidation valida automaticamente o body. Se algo estiver errado 
+   (nome vazio, preço negativo), devolve 400 Bad Request e NEM CHAMA o Service.
+
+3. Se estiver OK, o Controller chama: produtoService.CriarAsync(dto)
+
+4. O ProdutoService:
+   - Cria uma entidade Produto a partir do DTO
+   - Adiciona no _context.Produtos
+   - Chama _context.SaveChangesAsync() -> Entity Framework grava no PostgreSQL
+
+5. O Service devolve o ProdutoDto para o Controller
+
+6. O Controller devolve 201 Created com o produto criado no body
+
+================================================================================
+PARTE 6: ARQUIVOS DE CONFIGURAÇÃO NA RAIZ
+================================================================================
+
+NexusTaskEngine.sln
+-------------------
+Arquivo de solução. Agrupa os 4 projetos. Quando você abre no Visual Studio 
+ou roda "dotnet build" na raiz, ele compila todos de uma vez.
+
+docker-compose.yml
+------------------
+Define o container do PostgreSQL. Quando você roda "docker-compose up -d", 
+sobe um banco na porta 5432 com:
+- Usuário: postgres
+- Senha: postgres
+- Banco: nexus_semijoias
+
+================================================================================
+PARTE 7: PASTAS QUE VOCÊ PODE IGNORAR (GERADAS AUTOMATICAMENTE)
+================================================================================
+
+obj/  - Arquivos temporários da compilação
+bin/  - O executável e DLLs geradas
+      (Nunca commite obj/ e bin/ no Git!)
+
+================================================================================
+PARTE 8: RESUMO - QUEM FAZ O QUÊ?
+================================================================================
+
+DOMAIN      -> Define O QUE existe (Categoria, Produto, Cliente, Pedido)
+APPLICATION -> Define COMO funciona (Services, DTOs, Validadores)
+INFRA       -> Define ONDE guardar (PostgreSQL via Entity Framework)
+API         -> Define COMO acessar (Controllers, rotas, Swagger)
+
+================================================================================
+PARTE 9: COMANDOS ÚTEIS
+================================================================================
+
+dotnet build                    -> Compila o projeto
+dotnet run --project src/NexusTaskEngine.API  -> Roda a API
+dotnet ef database update ...   -> Aplica migrações no banco
+docker-compose up -d            -> Sobe o PostgreSQL
+
+================================================================================
+FIM DO GUIA - BOA SORTE NA SUA JORNADA C#!
+================================================================================
