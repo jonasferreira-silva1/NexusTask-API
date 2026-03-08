@@ -1,4 +1,5 @@
 using FluentValidation.AspNetCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using NexusTaskEngine.Application;
 using NexusTaskEngine.Infrastructure;
@@ -45,6 +46,13 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
+
+// Aplica migrações pendentes automaticamente (útil quando sobe via Docker)
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<NexusTaskEngine.Infrastructure.Data.LojaDbContext>();
+    db.Database.Migrate();
+}
 
 // Configura o pipeline HTTP
 if (app.Environment.IsDevelopment())
